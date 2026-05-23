@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGPU VCT - 实时全局光照渲染器</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div id="container">
+    <canvas id="renderCanvas"></canvas>
+    <div id="ui">
+      <h2>WebGPU VCT 全局光照</h2>
+      <div class="control-group">
+        <label>间接光照强度: <span id="indirectValue">1.0</span></label>
+        <input type="range" id="indirectIntensity" min="0" max="3" step="0.1" value="1">
+      </div>
+      <div class="control-group">
+        <label>渲染分辨率: <span id="resolutionValue">50%</span></label>
+        <input type="range" id="resolutionScale" min="25" max="100" step="25" value="50">
+      </div>
+      <div class="control-group">
+        <label>体素分辨率</label>
+        <select id="voxelResolution">
+          <option value="64">64³</option>
+          <option value="128" selected>128³</option>
+          <option value="256">256³</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>锥追踪步数: <span id="stepsValue">64</span></label>
+        <input type="range" id="coneSteps" min="16" max="128" step="8" value="64">
+      </div>
+      <div class="control-group">
+        <label>体素更新间隔: <span id="skipValue">2</span> 帧</label>
+        <input type="range" id="voxelSkipInterval" min="1" max="10" step="1" value="2">
+      </div>
+      <div class="control-group">
+        <h3 style="color: #64ffda; font-size: 14px; margin: 10px 0 5px;">光线追踪设置</h3>
+      </div>
+      <div class="control-group">
+        <label>反射采样数: <span id="reflectionSamplesValue">4</span></label>
+        <input type="range" id="reflectionSamples" min="1" max="16" step="1" value="4">
+      </div>
+      <div class="control-group">
+        <label>阴影采样数: <span id="shadowSamplesValue">4</span></label>
+        <input type="range" id="shadowSamples" min="1" max="16" step="1" value="4">
+      </div>
+      <div class="control-group">
+        <label>阴影柔和度: <span id="shadowSoftnessValue">0.5</span></label>
+        <input type="range" id="shadowSoftness" min="0" max="2" step="0.1" value="0.5">
+      </div>
+      <div class="control-group">
+        <label>
+          <input type="checkbox" id="showVoxels"> 显示体素
+        </label>
+      </div>
+      <div class="control-group">
+        <label>场景选择</label>
+        <select id="sceneSelect">
+          <option value="cornell">Cornell Box</option>
+          <option value="sponza">Sponza (简化)</option>
+          <option value="sanmiguel">San Miguel (简化)</option>
+        </select>
+      </div>
+      <div id="stats">
+        <p>FPS: <span id="fps">0</span></p>
+        <p>体素化时间: <span id="voxelTime">0</span>ms</p>
+        <p>VCT时间: <span id="vctTime">0</span>ms</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
